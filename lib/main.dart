@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'dart:async';
 
-// Entry point
 void main() {
   runApp(const FlipMemorizationGame());
 }
@@ -16,12 +15,11 @@ class FlipMemorizationGame extends StatelessWidget {
     return MaterialApp(
       theme: ThemeData(primarySwatch: Colors.blue),
       debugShowCheckedModeBanner: false,
-      home: const SplashScreen(), // Start with splash screen
+      home: const SplashScreen(),
     );
   }
 }
 
-// Splash Screen (no text, just background image)
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -185,12 +183,14 @@ class _QuizPageState extends State<QuizPage> {
           final correctWord = words.first;
 
           final dictResponse = await http.get(
-            Uri.parse("https://api.dictionaryapi.dev/api/v2/entries/en/$correctWord"),
+            Uri.parse(
+                "https://api.dictionaryapi.dev/api/v2/entries/en/$correctWord"),
           );
 
           if (dictResponse.statusCode == 200) {
             final data = jsonDecode(dictResponse.body);
-            final definition = data[0]["meanings"][0]["definitions"][0]["definition"];
+            final definition =
+                data[0]["meanings"][0]["definitions"][0]["definition"];
 
             setState(() {
               clue = definition;
@@ -243,7 +243,6 @@ class _QuizPageState extends State<QuizPage> {
         : "assets/images/trivia_bg.png";
 
     return Scaffold(
-      // ❌ Removed AppBar so no white bar or title at the top
       body: Container(
         decoration: BoxDecoration(
           image: DecorationImage(
@@ -254,67 +253,71 @@ class _QuizPageState extends State<QuizPage> {
         child: clue.isEmpty
             ? const Center(child: CircularProgressIndicator())
             : Center(
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Clue box
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.6),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    "Clue: $clue",
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 30),
-
-                // Centered options
-                Column(
-                  children: options.map((opt) => Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8.0),
-                    child: SizedBox(
-                      width: 250,
-                      child: ElevatedButton(
-                        onPressed: () => checkAnswer(opt),
-                        child: Text(opt, textAlign: TextAlign.center),
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Clue box
+                      Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withOpacity(0.6),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          "Clue: $clue",
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 18,
+                            color: Colors.white,
+                          ),
+                        ),
                       ),
-                    ),
-                  )).toList(),
-                ),
+                      const SizedBox(height: 30),
 
-                const SizedBox(height: 20),
-
-                // Feedback + Next Question
-                Column(
-                  children: [
-                    Text(
-                      feedback,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.yellow,
+                      // Centered options
+                      Column(
+                        children: options
+                            .map((opt) => Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 8.0),
+                                  child: SizedBox(
+                                    width: 250,
+                                    child: ElevatedButton(
+                                      onPressed: () => checkAnswer(opt),
+                                      child: Text(opt,
+                                          textAlign: TextAlign.center),
+                                    ),
+                                  ),
+                                ))
+                            .toList(),
                       ),
-                    ),
-                    const SizedBox(height: 50),
-                    ElevatedButton(
-                      onPressed: fetchQuestion,
-                      child: const Text("Next Question"),
-                    ),
-                  ],
+
+                      const SizedBox(height: 20),
+
+                      // Feedback + Next Question
+                      Column(
+                        children: [
+                          Text(
+                            feedback,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.yellow,
+                            ),
+                          ),
+                          const SizedBox(height: 50),
+                          ElevatedButton(
+                            onPressed: fetchQuestion,
+                            child: const Text("Next Question"),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ],
-            ),
-          ),
-        ),
+              ),
       ),
     );
   }

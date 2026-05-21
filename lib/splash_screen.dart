@@ -13,7 +13,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    // Navigate to ModeSelectionPage after 3 seconds
+    
     Timer(const Duration(seconds: 3), () {
       Navigator.pushReplacement(
         context,
@@ -28,7 +28,7 @@ class _SplashScreenState extends State<SplashScreen> {
       backgroundColor: Colors.black,
       body: SizedBox.expand(
         child: Image.asset(
-          'assets/images/splash_bg.png', // your generated splash image
+          'assets/images/splash_bg.png', 
           fit: BoxFit.cover,
         ),
       ),
