@@ -1,0 +1,49 @@
+name: flip_memorization_game
+description: A Flutter flip-card memorization game with Dictionary and Trivia modes
+publish_to: 'none' # remove if publishing
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Flip animation widget
+  flip_card: ^0.7.0
+
+  # HTTP requests for APIs
+  http: ^1.2.0
+
+  # JSON parsing
+  flutter_json: ^0.0.4
+
+  # State management (optional, for scaling)
+  provider: ^6.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+  # App icon generator
+  flutter_launcher_icons: ^0.13.1
+
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/app_icon.png"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/dictionary_bg.png
+    - assets/images/trivia_bg.png
+    - assets/images/mode_selection_bg3.jpg
+    - assets/images/splash_bg.png
+  fonts:
+    - family: FantasyFont
+      fonts:
+        - asset: assets/fonts/FantasyFont.ttf
